@@ -1,0 +1,16 @@
+services:
+  tf-serving:
+    image: zprism/tensorflow-reconocimiento-rostro:latest
+    platform: linux/amd64
+    ports:
+      - "8501:8501"
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - TF_SERVING_URL=http://tf-serving:8501
+      - MODEL_NAME=reconocimiento-rostro
+    depends_on:
+      - tf-serving
